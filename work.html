@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Береке — Автосалон запчастей</title>
+<meta name="description" content="Запчасти для автомобилей и мотоциклов. Более 20 марок, тысячи деталей в наличии.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f4f5f7; --fg: #1a1d26; --card: #ffffff; --card-fg: #1a1d26;
+  --primary: #2563eb; --primary-fg: #fff; --secondary: #e88c1a; --secondary-fg: #fff;
+  --muted: #e8eaed; --muted-fg: #6b7280; --border: #dde0e5;
+  --destructive: #ef4444; --radius: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-lg: 0 10px 25px -5px rgba(0,0,0,.1);
+}
+body { font-family: 'Open Sans', sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; }
+h1,h2,h3,h4,h5,h6 { font-family: 'Montserrat', sans-serif; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+img { max-width: 100%; display: block; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+/* BUTTONS */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 20px; border-radius: var(--radius); font-size: 14px; font-weight: 600; border: none; transition: all .2s; }
+.btn-primary { background: var(--primary); color: var(--primary-fg); }
+.btn-primary:hover { opacity: .9; }
+.btn-secondary { background: var(--secondary); color: var(--secondary-fg); }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--fg); }
+.btn-outline:hover { background: var(--muted); }
+.btn-ghost { background: transparent; color: var(--muted-fg); border: none; }
+.btn-ghost:hover { background: var(--muted); color: var(--fg); }
+.btn-sm { padding: 6px 14px; font-size: 13px; }
+.btn-icon { width: 36px; height: 36px; padding: 0; border-radius: 8px; }
+.btn-destructive { background: var(--destructive); color: #fff; }
+
+/* CARD */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; transition: box-shadow .2s; }
+.card:hover { box-shadow: var(--shadow-lg); }
+.card-body { padding: 16px; }
+
+/* INPUT */
+.input, .textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-family: inherit; background: var(--card); color: var(--fg); outline: none; transition: border .2s; }
+.input:focus, .textarea:focus { border-color: var(--primary); }
+.textarea { resize: vertical; min-height: 100px; }
+
+/* BADGE */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+.badge-green { background: #22c55e; color: #fff; }
+.badge-gray { background: var(--muted); color: var(--muted-fg); }
+
+/* TABS */
+.tabs { display: flex; border-radius: 8px; overflow: hidden; background: var(--muted); }
+.tab-btn { flex: 1; padding: 10px; border: none; background: transparent; font-weight: 600; font-size: 14px; font-family: inherit; color: var(--muted-fg); cursor: pointer; transition: all .2s; }
+.tab-btn.active { background: var(--card); color: var(--fg); box-shadow: var(--shadow); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* HEADER */
+.header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.logo-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--primary); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 18px; font-family: 'Montserrat'; }
+.logo-text { font-size: 20px; font-weight: 700; font-family: 'Montserrat'; }
+.nav { display: flex; gap: 4px; }
+.nav-link { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--muted-fg); transition: all .2s; cursor: pointer; border: none; background: none; font-family: inherit; }
+.nav-link:hover, .nav-link.active { background: var(--primary); color: var(--primary-fg); }
+.cart-btn { position: relative; padding: 8px; border-radius: 8px; background: none; border: none; font-size: 20px; transition: background .2s; }
+.cart-btn:hover { background: var(--muted); }
+.cart-badge { position: absolute; top: -2px; right: -2px; width: 20px; height: 20px; background: var(--secondary); color: #fff; border-radius: 50%; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.mobile-menu-btn { display: none; background: none; border: none; font-size: 24px; padding: 8px; }
+.mobile-nav { display: none; flex-direction: column; padding: 8px 16px; border-top: 1px solid var(--border); background: var(--card); }
+.mobile-nav.open { display: flex; }
+
+/* HERO */
+.hero { background: var(--primary); color: var(--primary-fg); padding: 60px 0; position: relative; overflow: hidden; }
+.hero-deco { position: absolute; opacity: .1; font-size: 180px; }
+.hero-deco-1 { top: 10px; left: 10px; }
+.hero-deco-2 { bottom: 10px; right: 10px; font-size: 140px; }
+.hero h1 { font-size: clamp(32px,6vw,56px); font-weight: 900; line-height: 1.1; margin-bottom: 16px; }
+.hero h1 span { color: var(--secondary); }
+.hero p { font-size: 18px; opacity: .8; margin-bottom: 28px; max-width: 500px; }
+.hero-btns { display: flex; gap: 12px; }
+
+/* GRID */
+.grid { display: grid; gap: 12px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-6 { grid-template-columns: repeat(6, 1fr); }
+.grid-8 { grid-template-columns: repeat(8, 1fr); }
+
+/* BRAND CARD */
+.brand-card { text-align: center; cursor: pointer; }
+.brand-card img { width: 40px; height: 40px; object-fit: contain; margin: 0 auto 4px; }
+.brand-card span { font-size: 12px; font-weight: 500; }
+
+/* CATEGORY CARD */
+.cat-card { text-align: center; padding: 16px; cursor: pointer; }
+.cat-card .emoji { font-size: 28px; margin-bottom: 6px; }
+.cat-card span { font-size: 13px; font-weight: 500; }
+
+/* PART CARD */
+.part-img { aspect-ratio: 1; background: var(--muted); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.part-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.card:hover .part-img img { transform: scale(1.08); }
+.part-info { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+.part-name { font-weight: 600; font-size: 13px; }
+.part-desc { font-size: 12px; color: var(--muted-fg); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.part-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.part-price { font-weight: 700; font-size: 17px; }
+
+/* ADVANTAGES */
+.adv-section { background: var(--muted); padding: 48px 0; }
+.adv-card { text-align: center; padding: 24px; }
+.adv-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(37,99,235,.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 22px; }
+.adv-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.adv-card p { font-size: 13px; color: var(--muted-fg); }
+
+/* SEARCH BAR */
+.search-bar { margin-top: -24px; position: relative; z-index: 10; }
+.search-inner { display: flex; gap: 8px; padding: 16px 24px; }
+.search-wrap { position: relative; flex: 1; }
+.search-wrap .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted-fg); font-size: 16px; }
+.search-wrap input { padding-left: 36px; }
+
+/* FILTER BAR */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+
+/* CART */
+.cart-item { display: flex; align-items: center; gap: 16px; padding: 16px; }
+.cart-item-img { width: 64px; height: 64px; border-radius: 8px; background: var(--muted); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+.cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-info h3 { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cart-item-info p { font-size: 12px; color: var(--muted-fg); }
+.cart-item-info .price { font-weight: 700; margin-top: 4px; }
+.qty-controls { display: flex; align-items: center; gap: 4px; }
+
+/* CONTACT */
+.contact-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.contact-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(37,99,235,.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.contact-label { font-size: 13px; color: var(--muted-fg); }
+.contact-value { font-weight: 500; }
+
+/* MAP PLACEHOLDER */
+.map-placeholder { aspect-ratio: 16/9; background: var(--muted); display: flex; align-items: center; justify-content: center; border-radius: var(--radius); }
+.map-placeholder span { color: var(--muted-fg); font-size: 14px; }
+
+/* FOOTER */
+.footer { background: var(--card); border-top: 1px solid var(--border); margin-top: auto; padding: 32px 0; }
+.footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.footer h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.footer h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.footer p, .footer a { font-size: 13px; color: var(--muted-fg); display: block; margin-bottom: 4px; }
+.footer a:hover { color: var(--fg); }
+.footer-bottom { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 16px; text-align: center; font-size: 12px; color: var(--muted-fg); }
+
+/* PAGE */
+.page { padding: 32px 0; }
+.page h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; }
+.page-center { max-width: 420px; margin: 0 auto; }
+.empty-state { text-align: center; padding: 60px 0; }
+.empty-state .icon { font-size: 48px; opacity: .3; margin-bottom: 12px; }
+
+/* SUMMARY CARD */
+.summary { position: sticky; top: 80px; }
+.summary h2 { font-weight: 700; font-size: 18px; margin-bottom: 12px; }
+.summary-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
+.summary-total { font-size: 22px; font-weight: 700; }
+
+/* TWO COL */
+.two-col { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+.two-col-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+
+/* FORM */
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.form-group .input-icon { position: relative; }
+.form-group .input-icon .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--muted-fg); }
+.form-group .input-icon input { padding-left: 36px; }
+
+/* PROFILE */
+.profile-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.profile-card { text-align: center; padding: 24px; }
+.profile-icon { width: 64px; height: 64px; border-radius: 50%; background: rgba(37,99,235,.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 28px; }
+
+/* TOAST */
+.toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+.toast { padding: 14px 20px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); min-width: 280px; animation: slideIn .3s ease; }
+.toast h4 { font-size: 14px; font-weight: 600; }
+.toast p { font-size: 13px; color: var(--muted-fg); }
+.toast.error { border-color: var(--destructive); }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .grid-8 { grid-template-columns: repeat(6, 1fr); }
+  .grid-4 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .nav { display: none; }
+  .mobile-menu-btn { display: block; }
+  .grid-8 { grid-template-columns: repeat(4, 1fr); }
+  .grid-6 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .two-col, .two-col-equal { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .profile-cards { grid-template-columns: 1fr; }
+  .hero { padding: 40px 0; }
+  .logo-text { display: none; }
+}
+@media (max-width: 480px) {
+  .grid-8 { grid-template-columns: repeat(3, 1fr); }
+  .grid-6 { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+<div class="toast-container" id="toasts"></div>
+
+<script>
+// ===== DATA =====
+const autoBrands = [
+  { id:'toyota', name:'Toyota', logo:'https://www.carlogos.org/car-logos/toyota-logo-2020-europe.png' },
+  { id:'bmw', name:'BMW', logo:'https://www.carlogos.org/car-logos/bmw-logo-2020-grey.png' },
+  { id:'mercedes', name:'Mercedes-Benz', logo:'https://www.carlogos.org/car-logos/mercedes-benz-logo-2011.png' },
+  { id:'honda-auto', name:'Honda', logo:'https://www.carlogos.org/car-logos/honda-logo-2000.png' },
+  { id:'hyundai', name:'Hyundai', logo:'https://www.carlogos.org/car-logos/hyundai-logo-2011.png' },
+  { id:'kia', name:'Kia', logo:'https://www.carlogos.org/car-logos/kia-logo-2021.png' },
+  { id:'volkswagen', name:'Volkswagen', logo:'https://www.carlogos.org/car-logos/volkswagen-logo-2019.png' },
+  { id:'audi', name:'Audi', logo:'https://www.carlogos.org/car-logos/audi-logo-2016.png' },
+  { id:'nissan', name:'Nissan', logo:'https://www.carlogos.org/car-logos/nissan-logo-2020.png' },
+  { id:'mazda', name:'Mazda', logo:'https://www.carlogos.org/car-logos/mazda-logo-2018.png' },
+  { id:'ford', name:'Ford', logo:'https://www.carlogos.org/car-logos/ford-logo-2017.png' },
+  { id:'chevrolet', name:'Chevrolet', logo:'https://www.carlogos.org/car-logos/chevrolet-logo-2013.png' },
+  { id:'mitsubishi', name:'Mitsubishi', logo:'https://www.carlogos.org/car-logos/mitsubishi-logo-2020.png' },
+  { id:'subaru', name:'Subaru', logo:'https://www.carlogos.org/car-logos/subaru-logo-2019.png' },
+  { id:'lexus', name:'Lexus', logo:'https://www.carlogos.org/car-logos/lexus-logo-2013.png' },
+  { id:'porsche', name:'Porsche', logo:'https://www.carlogos.org/car-logos/porsche-logo-2014.png' },
+  { id:'opel', name:'Opel', logo:'https://www.carlogos.org/car-logos/opel-logo-2020.png' },
+  { id:'renault', name:'Renault', logo:'https://www.carlogos.org/car-logos/renault-logo-2021.png' },
+  { id:'peugeot', name:'Peugeot', logo:'https://www.carlogos.org/car-logos/peugeot-logo-2010.png' },
+  { id:'skoda', name:'Škoda', logo:'https://www.carlogos.org/car-logos/skoda-logo-2016.png' },
+  { id:'lada', name:'Lada', logo:'https://www.carlogos.org/car-logos/lada-logo-2015.png' },
+  { id:'daewoo', name:'Daewoo', logo:'https://www.carlogos.org/car-logos/daewoo-logo.png' },
+];
+
+const motoBrands = [
+  { id:'honda-moto', name:'Honda', logo:'https://www.carlogos.org/car-logos/honda-logo-2000.png' },
+  { id:'yamaha', name:'Yamaha', logo:'https://www.carlogos.org/motorcycle-logos/yamaha-logo-2019.png' },
+  { id:'kawasaki', name:'Kawasaki', logo:'https://www.carlogos.org/motorcycle-logos/kawasaki-logo-2019.png' },
+  { id:'suzuki', name:'Suzuki', logo:'https://www.carlogos.org/car-logos/suzuki-logo-2019.png' },
+  { id:'bmw-motorrad', name:'BMW Motorrad', logo:'https://www.carlogos.org/car-logos/bmw-logo-2020-grey.png' },
+  { id:'ducati', name:'Ducati', logo:'https://www.carlogos.org/motorcycle-logos/ducati-logo.png' },
+];
+
+const categories = ['Двигатель','Подвеска','Тормоза','Электрика','Кузов','Трансмиссия','Фильтры','Масла и жидкости'];
+const catEmojis = {'Двигатель':'🔧','Подвеска':'🔩','Тормоза':'🛞','Электрика':'⚡','Кузов':'🚗','Трансмиссия':'⚙️','Фильтры':'🔬','Масла и жидкости':'🛢️'};
+
+const partTemplates = [
+  { suffix:'1', name:'Тормозные колодки', desc:'Комплект тормозных колодок передних', basePrice:4500, cat:'Тормоза', inStock:true },
+  { suffix:'2', name:'Масляный фильтр', desc:'Фильтр масляный оригинальный', basePrice:1200, cat:'Фильтры', inStock:true },
+  { suffix:'3', name:'Амортизатор передний', desc:'Амортизатор передней подвески', basePrice:12000, cat:'Подвеска', inStock:true },
+  { suffix:'4', name:'Свечи зажигания', desc:'Комплект свечей зажигания (4 шт)', basePrice:3200, cat:'Электрика', inStock:false },
+  { suffix:'5', name:'Ремень ГРМ', desc:'Ремень газораспределительного механизма', basePrice:5500, cat:'Двигатель', inStock:true },
+  { suffix:'6', name:'Воздушный фильтр', desc:'Фильтр воздушный', basePrice:900, cat:'Фильтры', inStock:true },
+  { suffix:'7', name:'Моторное масло 5W-30', desc:'Синтетическое масло 4л', basePrice:7800, cat:'Масла и жидкости', inStock:true },
+  { suffix:'8', name:'Передний бампер', desc:'Бампер передний в сборе', basePrice:25000, cat:'Кузов', inStock:false },
+];
+
+function generateParts(brands, type) {
+  const prefix = type === 'auto' ? 'A' : 'M';
+  const mult = type === 'moto' ? 0.7 : 1;
+  const parts = [];
+  brands.forEach(b => {
+    partTemplates.forEach(t => {
+      parts.push({
+        id: `${prefix}-${b.id}-${t.suffix}`,
+        name: t.name, desc: t.desc,
+        price: Math.round(t.basePrice * mult),
+        cat: t.cat, brandId: b.id,
+        image: '', inStock: t.inStock
+      });
+    });
+  });
+  return parts;
+}
+
+const autoParts = generateParts(autoBrands, 'auto');
+const motoParts = generateParts(motoBrands, 'moto');
+
+// ===== CART STATE =====
+let cart = []; // { part, quantity }
+function addToCart(part) {
+  const existing = cart.find(i => i.part.id === part.id);
+  if (existing) { existing.quantity++; } else { cart.push({ part, quantity: 1 }); }
+  render();
+  showToast('Добавлено в корзину', part.name);
+}
+function removeFromCart(partId) { cart = cart.filter(i => i.part.id !== partId); render(); }
+function updateQty(partId, qty) {
+  if (qty <= 0) { removeFromCart(partId); return; }
+  const item = cart.find(i => i.part.id === partId);
+  if (item) item.quantity = qty;
+  render();
+}
+function clearCartFn() { cart = []; render(); }
+function cartTotal() { return cart.reduce((s, i) => s + i.part.price * i.quantity, 0); }
+function cartCount() { return cart.reduce((s, i) => s + i.quantity, 0); }
+
+// ===== TOAST =====
+function showToast(title, desc, error) {
+  const el = document.createElement('div');
+  el.className = 'toast' + (error ? ' error' : '');
+  el.innerHTML = `<h4>${title}</h4>${desc ? `<p>${desc}</p>` : ''}`;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+// ===== ROUTER =====
+let currentPage = 'home';
+let pageParams = {};
+function navigate(page, params = {}) {
+  currentPage = page;
+  pageParams = params;
+  window.scrollTo(0, 0);
+  render();
+}
+
+// ===== LOGGED IN STATE =====
+let isLoggedIn = false;
+
+// ===== RENDER =====
+function render() {
+  const app = document.getElementById('app');
+  app.innerHTML = renderHeader() + '<main>' + renderPage() + '</main>' + renderFooter();
+  bindEvents();
+}
+
+function renderHeader() {
+  const count = cartCount();
+  const pages = [
+    { id:'home', label:'Главная', icon:'🏠' },
+    { id:'auto', label:'Авто', icon:'🚗' },
+    { id:'moto', label:'Мото', icon:'🏍️' },
+    { id:'contacts', label:'Контакты', icon:'📞' },
+    { id:'account', label:'Кабинет', icon:'👤' },
+  ];
+  return `
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo" onclick="navigate('home')">
+        <div class="logo-icon">Б</div>
+        <span class="logo-text">Береке</span>
+      </div>
+      <nav class="nav">
+        ${pages.map(p => `<button class="nav-link ${currentPage===p.id?'active':''}" onclick="navigate('${p.id}')">${p.icon} ${p.label}</button>`).join('')}
+      </nav>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="cart-btn" onclick="navigate('cart')">🛒${count>0?`<span class="cart-badge">${count}</span>`:''}</button>
+        <button class="mobile-menu-btn" onclick="toggleMobile()">☰</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav">
+      ${pages.map(p => `<button class="nav-link ${currentPage===p.id?'active':''}" onclick="navigate('${p.id}');closeMobile()">${p.icon} ${p.label}</button>`).join('')}
+    </nav>
+  </header>`;
+}
+
+function toggleMobile() { document.getElementById('mobileNav').classList.toggle('open'); }
+function closeMobile() { document.getElementById('mobileNav').classList.remove('open'); }
+
+function renderFooter() {
+  return `
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h3>Береке</h3><p>Автосалон запчастей для автомобилей и мотоциклов. Качество и надёжность.</p></div>
+        <div><h4>Контакты</h4><p>📞 +7 (777) 123-45-67</p><p>✉️ info@bereke.kz</p><p>📍 г. Алматы, ул. Абая 1</p></div>
+        <div><h4>Разделы</h4>
+          <a href="#" onclick="navigate('home');return false">Главная</a>
+          <a href="#" onclick="navigate('auto');return false">Авто</a>
+          <a href="#" onclick="navigate('moto');return false">Мото</a>
+          <a href="#" onclick="navigate('contacts');return false">Контакты</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Береке. Все права защищены.</div>
+    </div>
+  </footer>`;
+}
+
+function renderPage() {
+  switch(currentPage) {
+    case 'home': return renderHome();
+    case 'auto': return renderCatalog(autoParts, autoBrands, 'Запчасти для автомобилей');
+    case 'moto': return renderCatalog(motoParts, motoBrands, 'Запчасти для мотоциклов');
+    case 'contacts': return renderContacts();
+    case 'account': return renderAccount();
+    case 'cart': return renderCart();
+    default: return '<div class="page container"><h1>404 — Страница не найдена</h1></div>';
+  }
+}
+
+// ===== PAGES =====
+function renderHome() {
+  return `
+  <section class="hero">
+    <span class="hero-deco hero-deco-1">🔧</span>
+    <span class="hero-deco hero-deco-2">⚙️</span>
+    <div class="container" style="position:relative">
+      <div style="max-width:550px">
+        <h1>Автосалон<br>запчастей<br><span>Береке</span></h1>
+        <p>Запчасти для автомобилей и мотоциклов. Более 20 марок, тысячи деталей в наличии.</p>
+        <div class="hero-btns">
+          <button class="btn btn-secondary" onclick="navigate('auto')">🚗 Авто</button>
+          <button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="navigate('moto')">🏍️ Мото</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container search-bar">
+    <div class="card"><div class="search-inner">
+      <div class="search-wrap">
+        <span class="icon">🔍</span>
+        <input class="input" placeholder="Поиск по марке авто или мото..." id="homeSearch" oninput="filterHomeBrands()">
+      </div>
+      <button class="btn btn-primary">Найти</button>
+    </div></div>
+  </section>
+
+  <section class="container" style="padding:48px 16px">
+    <h2 style="margin-bottom:20px">Популярные категории</h2>
+    <div class="grid grid-4">
+      ${categories.map(c => `<div class="card cat-card"><div class="emoji">${catEmojis[c]}</div><span>${c}</span></div>`).join('')}
+    </div>
+  </section>
+
+  <section class="container" style="padding:32px 16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h2>Марки автомобилей</h2>
+      <button class="btn btn-ghost btn-sm" onclick="navigate('auto')">Все →</button>
+    </div>
+    <div class="grid grid-8" id="homeAutoBrands">
+      ${autoBrands.slice(0,16).map(b => `<div class="card brand-card" onclick="navigate('auto',{brand:'${b.id}'})" style="padding:12px"><img src="${b.logo}" alt="${b.name}"><span>${b.name}</span></div>`).join('')}
+    </div>
+  </section>
+
+  <section class="container" style="padding:32px 16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h2>Мотоциклы</h2>
+      <button class="btn btn-ghost btn-sm" onclick="navigate('moto')">Все →</button>
+    </div>
+    <div class="grid grid-6" id="homeMotoBrands">
+      ${motoBrands.map(b => `<div class="card brand-card" onclick="navigate('moto',{brand:'${b.id}'})" style="padding:12px"><img src="${b.logo}" alt="${b.name}"><span>${b.name}</span></div>`).join('')}
+    </div>
+  </section>
+
+  <section class="adv-section">
+    <div class="container">
+      <h2 style="text-align:center;margin-bottom:32px">Почему выбирают нас</h2>
+      <div class="grid grid-4">
+        ${[
+          {i:'🛡️',t:'Гарантия качества',d:'Только оригинальные и проверенные запчасти'},
+          {i:'🚚',t:'Быстрая доставка',d:'Доставим в любую точку города'},
+          {i:'🕘',t:'Работаем ежедневно',d:'С 9:00 до 20:00 без выходных'},
+          {i:'⭐',t:'Лучшие цены',d:'Конкурентные цены на все товары'},
+        ].map(a => `<div class="card adv-card"><div class="adv-icon">${a.i}</div><h3>${a.t}</h3><p>${a.d}</p></div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+// ===== CATALOG PAGE =====
+let catalogFilters = { brand: '', category: '', search: '', showFilters: false };
+function renderCatalog(parts, brands, title) {
+  if (pageParams.brand && !catalogFilters._init) { catalogFilters.brand = pageParams.brand; catalogFilters._init = true; }
+  let filtered = parts;
+  if (catalogFilters.brand) filtered = filtered.filter(p => p.brandId === catalogFilters.brand);
+  if (catalogFilters.category) filtered = filtered.filter(p => p.cat === catalogFilters.category);
+  if (catalogFilters.search) filtered = filtered.filter(p => p.name.toLowerCase().includes(catalogFilters.search.toLowerCase()));
+
+  return `
+  <div class="page container">
+    <h1>${title}</h1>
+    <div class="filter-bar">
+      <button class="btn btn-sm ${!catalogFilters.brand?'btn-primary':'btn-outline'}" onclick="setCatFilter('brand','')">Все марки</button>
+      ${brands.map(b => `<button class="btn btn-sm ${catalogFilters.brand===b.id?'btn-primary':'btn-outline'}" onclick="setCatFilter('brand','${b.id}')">${b.name}</button>`).join('')}
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:20px">
+      <div class="search-wrap" style="flex:1">
+        <span class="icon">🔍</span>
+        <input class="input" placeholder="Поиск запчастей..." value="${catalogFilters.search}" oninput="setCatFilter('search',this.value)">
+      </div>
+      <button class="btn btn-outline btn-icon" onclick="toggleCatFilters()">⚙</button>
+    </div>
+    ${catalogFilters.showFilters ? `
+    <div class="card" style="margin-bottom:20px"><div class="card-body" style="display:flex;gap:12px;flex-wrap:wrap">
+      <select class="input" style="width:200px" onchange="setCatFilter('category',this.value)">
+        <option value="">Все категории</option>
+        ${categories.map(c => `<option value="${c}" ${catalogFilters.category===c?'selected':''}>${c}</option>`).join('')}
+      </select>
+      <button class="btn btn-ghost" onclick="resetCatFilters()">Сбросить</button>
+    </div></div>` : ''}
+    <p style="font-size:13px;color:var(--muted-fg);margin-bottom:16px">Найдено: ${filtered.length} запчастей</p>
+    <div class="grid grid-4">
+      ${filtered.map(p => renderPartCard(p)).join('')}
+    </div>
+    ${filtered.length===0?'<div class="empty-state"><p style="font-size:18px">Ничего не найдено</p><p style="font-size:14px;color:var(--muted-fg)">Попробуйте изменить фильтры</p></div>':''}
+  </div>`;
+}
+
+function setCatFilter(key, val) { catalogFilters[key] = val; render(); }
+function toggleCatFilters() { catalogFilters.showFilters = !catalogFilters.showFilters; render(); }
+function resetCatFilters() { catalogFilters = { brand:'', category:'', search:'', showFilters:false }; render(); }
+
+function renderPartCard(p) {
+  const inCart = cart.some(i => i.part.id === p.id);
+  return `
+  <div class="card">
+    <div class="part-img"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;opacity:.3">🔧</div></div>
+    <div class="card-body" style="display:flex;flex-direction:column;gap:6px">
+      <div class="part-info">
+        <span class="part-name">${p.name}</span>
+        <span class="badge ${p.inStock?'badge-green':'badge-gray'}">${p.inStock?'В наличии':'Под заказ'}</span>
+      </div>
+      <p class="part-desc">${p.desc}</p>
+      <div class="part-bottom">
+        <span class="part-price">${p.price.toLocaleString('ru-RU')} ₸</span>
+        <button class="btn btn-sm ${inCart?'btn-outline':'btn-primary'}" ${!p.inStock?'disabled style="opacity:.5"':''} onclick="addToCartById('${p.id}','${currentPage==='moto'?'moto':'auto'}')">
+          ${inCart?'✓':'🛒'}
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function addToCartById(id, type) {
+  const parts = type === 'moto' ? motoParts : autoParts;
+  const part = parts.find(p => p.id === id);
+  if (part) addToCart(part);
+}
+
+// ===== CART PAGE =====
+let showCheckout = false;
+function renderCart() {
+  if (cart.length === 0 && !showCheckout) {
+    return `
+    <div class="page container empty-state">
+      <div class="icon">🛒</div>
+      <h1>Корзина пуста</h1>
+      <p style="color:var(--muted-fg);margin-bottom:24px">Добавьте запчасти из каталога</p>
+      <div style="display:flex;gap:12px;justify-content:center">
+        <button class="btn btn-primary" onclick="navigate('auto')">Каталог авто</button>
+        <button class="btn btn-outline" onclick="navigate('moto')">Каталог мото</button>
+      </div>
+    </div>`;
+  }
+  return `
+  <div class="page container">
+    <h1>Корзина</h1>
+    <div class="two-col">
+      <div>
+        ${cart.map(({part:p, quantity:q}) => `
+        <div class="card" style="margin-bottom:12px"><div class="cart-item">
+          <div class="cart-item-img"><div style="font-size:24px;opacity:.4">🔧</div></div>
+          <div class="cart-item-info">
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <div class="price">${(p.price*q).toLocaleString('ru-RU')} ₸</div>
+          </div>
+          <div class="qty-controls">
+            <button class="btn btn-outline btn-icon" style="width:32px;height:32px" onclick="updateQty('${p.id}',${q-1})">−</button>
+            <span style="width:32px;text-align:center;font-weight:600">${q}</span>
+            <button class="btn btn-outline btn-icon" style="width:32px;height:32px" onclick="updateQty('${p.id}',${q+1})">+</button>
+          </div>
+          <button class="btn btn-ghost" style="color:var(--destructive)" onclick="removeFromCart('${p.id}')">🗑</button>
+        </div></div>`).join('')}
+      </div>
+      <div>
+        <div class="card summary"><div class="card-body" style="padding:24px">
+          <h2>Итого</h2>
+          <div class="summary-row">
+            <span style="color:var(--muted-fg)">Товаров: ${cartCount()}</span>
+            <span class="summary-total">${cartTotal().toLocaleString('ru-RU')} ₸</span>
+          </div>
+          ${!showCheckout ? `
+          <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="showCheckout=true;render()">Оформить заказ →</button>
+          ` : `
+          <form onsubmit="handleOrder(event)" style="margin-top:12px">
+            <div class="form-group"><input class="input" placeholder="Ваше имя" id="orderName" required maxlength="100"></div>
+            <div class="form-group"><input class="input" placeholder="Телефон" id="orderPhone" required maxlength="20"></div>
+            <div class="form-group"><div class="input-icon"><span class="icon">📍</span><input class="input" placeholder="Адрес доставки" id="orderAddress" required maxlength="255" style="padding-left:36px"></div></div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Подтвердить заказ</button>
+            <button type="button" class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="showCheckout=false;render()">Назад</button>
+          </form>`}
+        </div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function handleOrder(e) {
+  e.preventDefault();
+  showToast('Заказ оформлен!', 'Мы свяжемся с вами для подтверждения.');
+  clearCartFn();
+  showCheckout = false;
+  render();
+}
+
+// ===== CONTACTS =====
+function renderContacts() {
+  return `
+  <div class="page container">
+    <h1>Контакты</h1>
+    <div class="two-col-equal">
+      <div>
+        <div class="card" style="margin-bottom:20px"><div class="card-body" style="padding:24px">
+          <div class="contact-row"><div class="contact-icon">📞</div><div><div class="contact-label">Телефон</div><div class="contact-value">+7 (777) 123-45-67</div></div></div>
+          <div class="contact-row"><div class="contact-icon">✉️</div><div><div class="contact-label">Email</div><div class="contact-value">info@bereke.kz</div></div></div>
+          <div class="contact-row"><div class="contact-icon">📍</div><div><div class="contact-label">Адрес</div><div class="contact-value">г. Алматы, ул. Абая 1</div></div></div>
+          <div class="contact-row"><div class="contact-icon">🕘</div><div><div class="contact-label">Время работы</div><div class="contact-value">Пн-Вс: 9:00 — 20:00</div></div></div>
+        </div></div>
+        <div class="card"><div class="map-placeholder"><span>📍 Интерактивная карта</span></div></div>
+      </div>
+      <div>
+        <div class="card"><div class="card-body" style="padding:24px">
+          <h2 style="margin-bottom:16px">Обратная связь</h2>
+          <form onsubmit="handleContact(event)">
+            <div class="form-group"><label>Имя</label><input class="input" placeholder="Ваше имя" id="contactName" required maxlength="100"></div>
+            <div class="form-group"><label>Email</label><input class="input" type="email" placeholder="email@example.com" id="contactEmail" required maxlength="255"></div>
+            <div class="form-group"><label>Сообщение</label><textarea class="textarea" placeholder="Ваше сообщение..." id="contactMsg" required maxlength="1000"></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%">📤 Отправить</button>
+          </form>
+        </div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function handleContact(e) {
+  e.preventDefault();
+  showToast('Сообщение отправлено!', 'Мы свяжемся с вами в ближайшее время.');
+  e.target.reset();
+}
+
+// ===== ACCOUNT =====
+function renderAccount() {
+  if (isLoggedIn) {
+    return `
+    <div class="page container">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px">
+        <h1 style="margin:0">Личный кабинет</h1>
+        <button class="btn btn-outline" onclick="isLoggedIn=false;render()">Выйти</button>
+      </div>
+      <div class="profile-cards">
+        <div class="card profile-card"><div class="profile-icon">👤</div><h3>Профиль</h3><p style="font-size:13px;color:var(--muted-fg)">Управление данными аккаунта</p></div>
+        <div class="card profile-card"><div class="profile-icon">📦</div><h3>Заказы</h3><p style="font-size:13px;color:var(--muted-fg)">У вас пока нет заказов</p></div>
+        <div class="card profile-card"><div class="profile-icon">📍</div><h3>Адреса</h3><p style="font-size:13px;color:var(--muted-fg)">Сохранённые адреса доставки</p></div>
+      </div>
+    </div>`;
+  }
+  return `
+  <div class="page container page-center">
+    <h1 style="text-align:center">Личный кабинет</h1>
+    <div class="card"><div class="card-body" style="padding:24px">
+      <div class="tabs" style="margin-bottom:20px">
+        <button class="tab-btn active" onclick="switchTab(this,'loginTab','registerTab')">🔑 Вход</button>
+        <button class="tab-btn" onclick="switchTab(this,'registerTab','loginTab')">📝 Регистрация</button>
+      </div>
+      <div class="tab-content active" id="loginTab">
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group"><label>Email</label><input class="input" type="email" placeholder="email@example.com" required id="loginEmail" maxlength="255"></div>
+          <div class="form-group"><label>Пароль</label><input class="input" type="password" placeholder="••••••••" required id="loginPass" maxlength="128"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Войти</button>
+        </form>
+      </div>
+      <div class="tab-content" id="registerTab">
+        <form onsubmit="handleRegister(event)">
+          <div class="form-group"><label>Имя</label><input class="input" placeholder="Ваше имя" required id="regName" maxlength="100"></div>
+          <div class="form-group"><label>Email</label><input class="input" type="email" placeholder="email@example.com" required id="regEmail" maxlength="255"></div>
+          <div class="form-group"><label>Пароль</label><input class="input" type="password" placeholder="••••••••" required id="regPass" maxlength="128"></div>
+          <div class="form-group"><label>Подтвердите пароль</label><input class="input" type="password" placeholder="••••••••" required id="regConfirm" maxlength="128"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Зарегистрироваться</button>
+        </form>
+      </div>
+    </div></div>
+  </div>`;
+}
+
+function switchTab(btn, showId, hideId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(showId).classList.add('active');
+  document.getElementById(hideId).classList.remove('active');
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  isLoggedIn = true;
+  showToast('Добро пожаловать!');
+  render();
+}
+
+function handleRegister(e) {
+  e.preventDefault();
+  const pass = document.getElementById('regPass').value;
+  const confirm = document.getElementById('regConfirm').value;
+  if (pass !== confirm) { showToast('Пароли не совпадают', '', true); return; }
+  isLoggedIn = true;
+  showToast('Регистрация успешна!');
+  render();
+}
+
+function filterHomeBrands() {
+  // simple re-render on search isn't ideal but works for demo
+}
+
+function bindEvents() {}
+
+// Override navigate to reset catalog filters when switching pages
+const _origNavigate = navigate;
+function navigate(page, params = {}) {
+  if (page !== currentPage) { catalogFilters = { brand: params.brand||'', category:'', search:'', showFilters:false, _init:!!params.brand }; }
+  currentPage = page;
+  pageParams = params;
+  window.scrollTo(0, 0);
+  render();
+}
+
+// Initial render
+render();
+</script>
+</body>
+</html>
